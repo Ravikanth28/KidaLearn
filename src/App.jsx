@@ -1,11 +1,12 @@
-﻿import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Award, BookOpen, Check, ChevronLeft, ChevronRight, CircleHelp, Gamepad2, Home as HomeIcon, Menu, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
+import { Award, BookOpen, Check, ChevronLeft, ChevronRight, CircleHelp, Gamepad2, Home as HomeIcon, MapPin, Menu, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
 import { Illustration, pictureWords, Sparkles } from './illustrations.jsx';
 import Phonics from './Phonics.jsx';
+import IndiaMapGame from './IndiaMapGame.jsx';
 
-const GAME_PATHS = ['/game/numbers-order', '/game/missing-numbers', '/game/alphabet-order', '/game/missing-letters', '/game/counting', '/game/picture-match', '/game/quantity-match', '/game/more-or-less', '/game/make-number', '/game/add-take-away', '/game/number-patterns', '/game/number-bingo'];
+const GAME_PATHS = ['/game/numbers-order', '/game/missing-numbers', '/game/alphabet-order', '/game/missing-letters', '/game/counting', '/game/picture-match', '/game/quantity-match', '/game/more-or-less', '/game/make-number', '/game/add-take-away', '/game/number-patterns', '/game/number-bingo', '/game/india-map'];
 const GAME_CARDS = [
   { path: GAME_PATHS[0], title: 'Number Line-Up', desc: 'Put the numbers in the right order!', kind: 'numbers', icon: 'ball', color: 'peach' },
   { path: GAME_PATHS[1], title: 'Number Detective', desc: 'Find the missing number!', kind: 'missing-number', icon: 'apple', color: 'yellow' },
@@ -19,6 +20,7 @@ const GAME_CARDS = [
   { path: GAME_PATHS[9], title: 'Add & Take Away', desc: 'Add or subtract with picture clues!', kind: 'arithmetic', icon: 'strawberry', color: 'pink', tag: 'MATH MAGIC' },
   { path: GAME_PATHS[10], title: 'Number Patterns', desc: 'Spot the pattern and fill the gap!', kind: 'patterns', icon: 'butterfly', color: 'lavender', tag: 'PATTERN PARTY' },
   { path: GAME_PATHS[11], title: 'Number Bingo', desc: 'Find the called number on your board!', kind: 'bingo', icon: 'star', color: 'blue', tag: 'BINGO!' },
+  { path: GAME_PATHS[12], title: 'India Map Puzzle', desc: 'Place 28 states & 8 UTs and unlock their capitals!', kind: 'india-map', icon: 'star', color: 'peach', tag: 'EXPLORE BHARAT' },
 ];
 const BADGES = [
   { id: 'number-explorer', title: 'Number Explorer', desc: 'Play a number game', icon: 'ball', test: p => p.games.numbers > 0 },
@@ -97,6 +99,8 @@ function App() {
           <Route path="/phonics" element={<Phonics sound={progress.sound} />} />
           <Route path="/games/numbers" element={<GameDirectory group="numbers" />} />
           <Route path="/games/alphabets" element={<GameDirectory group="letters" />} />
+          <Route path="/games/explore" element={<GameDirectory group="explore" />} />
+          <Route path="/game/india-map" element={<IndiaMapGame progress={progress} onReward={updateReward} sound={progress.sound} />} />
           <Route path="/game/:gameId" element={<GamePage progress={progress} onReward={updateReward} sound={progress.sound} />} />
           <Route path="/rewards" element={<Rewards progress={progress} resetProgress={resetProgress} />} />
           <Route path="*" element={<Home />} />
@@ -109,7 +113,7 @@ function App() {
 }
 
 function Header({ stars, sound, onToggleSound, menuOpen, setMenuOpen }) {
-  const links = [['Home', '/', HomeIcon], ['Numbers', '/numbers', BookOpen], ['Alphabets', '/alphabets', BookOpen], ['Phonics', '/phonics', Volume2], ['Games', '/games/numbers', Gamepad2], ['My Rewards', '/rewards', Award]];
+  const links = [['Home', '/', HomeIcon], ['Numbers', '/numbers', BookOpen], ['Alphabets', '/alphabets', BookOpen], ['Phonics', '/phonics', Volume2], ['India Map', '/game/india-map', MapPin], ['Games', '/games/numbers', Gamepad2], ['My Rewards', '/rewards', Award]];
   return <header className="topbar">
     <div className="topbar-inner">
       <Link className="brand" to="/" aria-label="KidaLearn home"><span className="brand-mark"><Illustration type="tiger" size={48} /></span><span><strong>KidaLearn</strong><small>Learn, Play & Grow!</small></span></Link>
@@ -132,6 +136,7 @@ function Home() {
     { title: 'Learn Numbers', desc: 'Meet numbers 1–20', path: '/numbers', icon: 'apple', color: 'yellow', tag: 'NUMBER FUN' },
     { title: 'Learn Alphabets', desc: 'Explore A to Z', path: '/alphabets', icon: 'butterfly', color: 'lavender', tag: 'ABC ADVENTURE' },
     { title: 'Phonics Sounds', desc: 'Hear every letter sound', path: '/phonics', icon: 'tiger', color: 'mint', tag: 'LISTEN & LEARN' },
+    { title: 'India Map Puzzle', desc: '28 States & 8 UTs with Capitals', path: '/game/india-map', icon: 'star', color: 'peach', tag: 'DISCOVER INDIA' },
     { title: 'Number Games', desc: 'Play and practise', path: '/games/numbers', icon: 'ball', color: 'peach', tag: 'LET’S PLAY' },
     { title: 'Alphabet Games', desc: 'Letters come alive', path: '/games/alphabets', icon: 'cat', color: 'pink', tag: 'LET’S PLAY' },
     { title: 'Count the Objects', desc: 'Count cute things', path: GAME_PATHS[4], icon: 'strawberry', color: 'mint', tag: 'COUNT ALONG' },
@@ -155,11 +160,27 @@ function LearningCard({ title, desc, path, icon, color, tag, index = 0 }) {
 }
 
 function GameDirectory({ group }) {
+  if (group === 'explore') {
+    const mapCard = GAME_CARDS.find(card => card.kind === 'india-map');
+    return (
+      <div className="page subpage">
+        <PageIntro kicker="DISCOVER BHARAT" title="India Map & Geography" text="Drag, drop, and place all 28 states & 8 Union Territories to unlock their capitals!" type="tiger" />
+        <div className="learning-grid game-card-grid">
+          {mapCard && <LearningCard {...mapCard} index={0} />}
+        </div>
+        <div className="switch-pills">
+          <Link to="/games/numbers">🔢 Number games</Link>
+          <Link to="/games/alphabets">🔤 Alphabet games</Link>
+          <Link to="/games/explore">🗺️ India Map & Discovery</Link>
+        </div>
+      </div>
+    );
+  }
   const numberKinds = ['numbers', 'missing-number', 'count', 'quantity-match', 'compare', 'make-number', 'arithmetic', 'patterns', 'bingo'];
   const cards = GAME_CARDS.filter(card => group === 'numbers' ? numberKinds.includes(card.kind) : ['letters', 'missing-letter', 'match'].includes(card.kind));
   const warmups = cards.filter(card => ['numbers', 'missing-number', 'count'].includes(card.kind));
   const adventures = cards.filter(card => !['numbers', 'missing-number', 'count'].includes(card.kind));
-  if (group !== 'numbers') return <div className="page subpage"><PageIntro kicker="YOUR NEXT ADVENTURE" title="Alphabet Games" text="Pick a game, give it a go, and earn a shiny star!" type="butterfly" /><div className="learning-grid game-card-grid">{cards.map((card, i) => <LearningCard key={card.kind} {...card} index={i} />)}</div><div className="switch-pills"><Link to="/games/numbers">🔢 Number games</Link><Link to="/games/alphabets">🔤 Alphabet games</Link></div></div>;
+  if (group !== 'numbers') return <div className="page subpage"><PageIntro kicker="YOUR NEXT ADVENTURE" title="Alphabet Games" text="Pick a game, give it a go, and earn a shiny star!" type="butterfly" /><div className="learning-grid game-card-grid">{cards.map((card, i) => <LearningCard key={card.kind} {...card} index={i} />)}</div><div className="switch-pills"><Link to="/games/numbers">🔢 Number games</Link><Link to="/games/alphabets">🔤 Alphabet games</Link><Link to="/games/explore">🗺️ India Map & Discovery</Link></div></div>;
   return <div className="page subpage number-adventures">
     <section className="number-park-hero"><div className="park-copy"><span className="eyebrow">WELCOME TO YOUR NUMBER PLAYGROUND</span><h1>Number<br/><span>Adventure Park!</span></h1><p>Count, compare, build and discover. Every game is a new way to play with numbers!</p><Link className="button button-primary" to="/game/quantity-match"><Gamepad2 size={20}/> Start an adventure <span>→</span></Link><div className="park-perks"><span>✦ No timers</span><span>✦ Just for fun</span><span>✦ Stars to earn</span></div></div><div className="park-art"><div className="park-sun"/><span className="park-number n-one">1</span><span className="park-number n-two">2</span><span className="park-number n-three">3</span><div className="park-buddy"><Illustration type="tiger" size={190}/></div><Illustration className="park-apple" type="apple" size={66}/><span className="park-cloud">Let’s play! ✨</span></div></section>
     <div className="number-track" aria-label="Number skills to explore"><span>🔢 Count</span><i>→</i><span>👀 Compare</span><i>→</i><span>🧩 Make</span><i>→</i><span>🎉 Celebrate!</span></div>
@@ -168,7 +189,7 @@ function GameDirectory({ group }) {
     <div className="section-heading park-heading"><div><span className="eyebrow">YOUR NEXT BIG DISCOVERY</span><h2>More number adventures!</h2><p>Try a new way to think, notice and play with numbers.</p></div><span className="heading-doodle">✦</span></div>
     <section className="learning-grid game-card-grid">{adventures.map((card, i) => <LearningCard key={card.kind} {...card} index={i} />)}</section>
     <div className="number-encouragement"><Illustration type="tiger" size={68}/><div><strong>Every try makes your brain grow!</strong><p>Take your time, explore the pictures and ask your grown-up to play along.</p></div><Link className="button button-secondary" to="/numbers">Visit Number Garden <BookOpen size={17}/></Link></div>
-    <div className="switch-pills"><Link to="/games/numbers">🔢 Number games</Link><Link to="/games/alphabets">🔤 Alphabet games</Link></div>
+    <div className="switch-pills"><Link to="/games/numbers">🔢 Number games</Link><Link to="/games/alphabets">🔤 Alphabet games</Link><Link to="/games/explore">🗺️ India Map & Discovery</Link></div>
   </div>;
 }
 
@@ -195,6 +216,9 @@ function LearnMode({ type, sound }) {
 
 function GamePage({ progress, onReward, sound }) {
   const { gameId } = useParamsSafe();
+  if (gameId === 'india-map') {
+    return <IndiaMapGame progress={progress} onReward={onReward} sound={sound} />;
+  }
   const kindById = { 'numbers-order': 'numbers', 'missing-numbers': 'missing-number', 'alphabet-order': 'letters', 'missing-letters': 'missing-letter', counting: 'count', 'picture-match': 'match', 'quantity-match': 'quantity-match', 'more-or-less': 'compare', 'make-number': 'make-number', 'add-take-away': 'arithmetic', 'number-patterns': 'patterns', 'number-bingo': 'bingo' };
   const kind = kindById[gameId] || 'numbers';
   const meta = GAME_CARDS.find(card => card.kind === kind) || GAME_CARDS[0];
