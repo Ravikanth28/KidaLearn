@@ -648,3 +648,105 @@
   max-width: 600px;
   margin: 0 auto 1rem;
 }
+
+/* --- MOBILE: Horizontal tray below map --------------------------- */
+@media (max-width: 700px) {
+  .puzzle-main-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .puzzle-tray-card {
+    max-height: none;
+    border-radius: 1.25rem;
+    padding: 0.9rem 0.75rem;
+  }
+
+  .shapes-grid-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    gap: 0.6rem;
+    padding: 0.5rem 0.3rem 0.75rem;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .shapes-grid-container::-webkit-scrollbar {
+    height: 5px;
+  }
+  .shapes-grid-container::-webkit-scrollbar-thumb {
+    background: #fdba74;
+    border-radius: 9999px;
+  }
+
+  .shape-tile-card {
+    flex: 0 0 100px;
+    min-width: 100px;
+    min-height: 110px;
+    scroll-snap-align: start;
+    padding: 0.4rem 0.3rem 0.35rem;
+  }
+
+  .shape-svg-viewport {
+    height: 50px;
+  }
+
+  .shape-tile-name {
+    font-size: 0.72rem;
+  }
+
+  .india-svg-map {
+    max-height: 420px;
+  }
+
+  .puzzle-header {
+    padding: 0.9rem 1rem;
+    border-radius: 1.25rem;
+  }
+
+  .puzzle-title-area h1 {
+    font-size: 1.4rem;
+  }
+
+  .puzzle-stats-bar {
+    gap: 0.5rem;
+  }
+
+  .progress-pill {
+    font-size: 0.82rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .progress-track {
+    width: 60px;
+  }
+
+  .state-discovery-card {
+    padding: 1.4rem;
+    border-radius: 1.5rem;
+  }
+
+  .discovery-state-name {
+    font-size: 1.5rem;
+  }
+
+  .discovery-capital-banner .cap-value {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .shape-tile-card {
+    flex: 0 0 88px;
+    min-width: 88px;
+    min-height: 100px;
+  }
+  .india-svg-map {
+    max-height: 360px;
+  }
+}

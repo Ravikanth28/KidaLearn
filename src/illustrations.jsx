@@ -52,17 +52,39 @@ export const pictureWords = [
 export function Illustration({ type = 'tiger', className = '', label, size = 112 }) {
   const [main, accent] = palettes[type] || palettes.tiger;
   if (type === 'tiger') {
+    // Face-portrait design — looks great from 48px to 300px
     return <svg className={className} width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={label || 'Friendly tiger mascot'}>
-      <ellipse cx="60" cy="66" rx="42" ry="41" fill={main} />
-      <path d="M26 40 20 14l25 15M94 40l6-26-25 15" fill={main} stroke={accent} strokeWidth="4" strokeLinejoin="round" />
-      <path d="m27 40 7-13 7 15m44-2 7-13 7 14" fill="#ffb6bb" />
-      <ellipse cx="60" cy="72" rx="27" ry="22" fill="#fff3da" />
-      <ellipse cx="47" cy="57" rx="4" ry="6" fill="#263653" /><ellipse cx="73" cy="57" rx="4" ry="6" fill="#263653" />
-      <circle cx="48" cy="55" r="1.5" fill="white" /><circle cx="74" cy="55" r="1.5" fill="white" />
-      <path d="M56 69q4-5 8 0-4 5-8 0m4 4q-2 7-8 4m8-4q2 7 8 4" fill="none" stroke="#714631" strokeWidth="2.8" strokeLinecap="round" />
-      <path d="m37 45 9 4m-13 8 9 1m32-13-9 4m13 8-9 1" stroke={accent} strokeWidth="5" strokeLinecap="round" />
-      <path d="M30 78q-9 4-11 12m71-12q9 4 11 12" fill="none" stroke={accent} strokeWidth="4" strokeLinecap="round" />
-      <circle cx="36" cy="69" r="4" fill="#ff9db1" opacity=".7" /><circle cx="84" cy="69" r="4" fill="#ff9db1" opacity=".7" />
+      {/* Pointy ears */}
+      <path d="M22 46 14 12 42 34z" fill={main} />
+      <path d="M98 46 106 12 78 34z" fill={main} />
+      {/* Inner ear pink */}
+      <path d="M24 42 18 18 38 34z" fill="#ffb6bb" />
+      <path d="M96 42 102 18 82 34z" fill="#ffb6bb" />
+      {/* Head */}
+      <ellipse cx="60" cy="68" rx="46" ry="44" fill={main} />
+      {/* Forehead stripes */}
+      <path d="M48 30 44 18m0 12-5-10m22 10 4-12m1 11 5-10" stroke={accent} strokeWidth="4.5" strokeLinecap="round" />
+      {/* Muzzle */}
+      <ellipse cx="60" cy="78" rx="24" ry="18" fill="#fff3da" />
+      {/* Eyes */}
+      <ellipse cx="44" cy="60" rx="8" ry="9" fill="white" />
+      <ellipse cx="76" cy="60" rx="8" ry="9" fill="white" />
+      <ellipse cx="44" cy="61" rx="5" ry="6.5" fill="#263653" />
+      <ellipse cx="76" cy="61" rx="5" ry="6.5" fill="#263653" />
+      <circle cx="46" cy="58" r="2" fill="white" />
+      <circle cx="78" cy="58" r="2" fill="white" />
+      {/* Cheek blush */}
+      <ellipse cx="28" cy="74" rx="8" ry="5" fill="#ff9db1" opacity=".6" />
+      <ellipse cx="92" cy="74" rx="8" ry="5" fill="#ff9db1" opacity=".6" />
+      {/* Nose */}
+      <path d="M54 76 60 72 66 76 60 80z" fill={accent} />
+      {/* Mouth */}
+      <path d="M60 80 q-6 5-10 2m10-2 q6 5 10 2" fill="none" stroke={accent} strokeWidth="2.5" strokeLinecap="round" />
+      {/* Cheek whiskers */}
+      <path d="M20 70 38 73m-18 7 38-2" stroke={accent} strokeWidth="2.2" strokeLinecap="round" opacity=".7" />
+      <path d="M100 70 82 73m18 7-38-2" stroke={accent} strokeWidth="2.2" strokeLinecap="round" opacity=".7" />
+      {/* Chin fur */}
+      <ellipse cx="60" cy="106" rx="22" ry="8" fill={main} opacity=".35" />
     </svg>;
   }
   return <svg className={className} width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={label || type}>
